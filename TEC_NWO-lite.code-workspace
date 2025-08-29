@@ -1,0 +1,26 @@
+{
+  "folders": [
+    { "path": "." },
+    { "path": "tec_datacore" },
+    { "path": "tec_mcp_server" },
+    { "path": "src" },
+    { "path": "public" },
+    { "path": "docs" },
+    { "path": "tools" }
+  ],
+  "settings": {
+    "files.watcherExclude": {
+      "**/external/**": true,
+      "**/datastore/**": true,
+      "**/.venv/**": true,
+      "**/node_modules/**": true,
+      "**/.git/**": true
+    },
+    "search.exclude": {
+      "**/external/**": true,
+      "**/datastore/**": true,
+      "**/.venv/**": true,
+      "**/node_modules/**": true
+    }
+  }
+}

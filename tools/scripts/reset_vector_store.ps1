@@ -5,9 +5,15 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-if (Test-Path -LiteralPath $Path) {
-    Write-Host "Removing vector store at $Path"
-    Remove-Item -Recurse -Force $Path
+# Resolve target path relative to repo root (two levels up from tools/scripts)
+$repoRoot = Resolve-Path (Join-Path $PSScriptRoot "..\..")
+$target = Join-Path $repoRoot $Path
+
+if (Test-Path -LiteralPath $target) {
+    Write-Host "Removing vector store at $target"
+    Remove-Item -LiteralPath $target -Recurse -Force
 }
-New-Item -ItemType Directory -Path $Path | Out-Null
-Write-Host "Vector store reset at $(Resolve-Path $Path)"
+
+Write-Host "Creating $target"
+New-Item -ItemType Directory -Force -Path $target | Out-Null
+Write-Host "Vector store reset at $target"
